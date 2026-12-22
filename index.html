@@ -134,6 +134,20 @@
         border: 1px solid #1e2633;
         transition: all 0.3s ease;
       }
+      /* Equal-height PROJECT cards per row */
+      .w3l-services-block-3 .feature-grid {
+        display: flex;
+      }
+      .w3l-services-block-3 .feature-grid > a {
+        flex: 1;
+        display: flex;
+      }
+      .w3l-services-block-3 .feature-grid > .feature-body {
+        flex: 1;
+      }
+      .w3l-services-block-3 .feature-grid > a > .feature-body {
+        flex: 1;
+      }
       .w3l-services-block-3 .feature-body:hover {
         border-color: var(--primary);
       }
@@ -397,7 +411,7 @@
                 </li>
                 <li>
                   <b>2026:</b> Working on advanced radiology workflows. Created
-                  <b>Vibe ML Studio</b>, <b>Vibe MI Studio</b>, and
+                  <b>VibeML Studio</b>, <b>Med Agent</b>, and
                   <b>VSP Agents</b>.
                 </li>
               </ul>
@@ -475,7 +489,7 @@
           <div class="row features">
             <div class="col-lg-4 col-md-6 feature-grid">
               <a
-                href="https://www.youtube.com/watch?v=4b6IgcJsr2A&list=PL2Y66Uwst78h8dJk-a0VRC5WUZqvemZLu"
+                href="https://github.com/vishnusureshperumbavoor/vibeml"
                 target="_blank"
               >
                 <div class="feature-body service3">
@@ -486,11 +500,10 @@
                     ></span>
                   </div>
                   <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">Vibe ML Studio</h3>
+                    <h3 class="feature-titel mb-2">VibeML Studio</h3>
                     <p class="feature-text">
-                      Part-time ML researcher project for fine-tuning models via
-                      LoRA pipeline. Combines RAG, Distillation, and SFT.
-                      Automated ONNX/GGUF conversion and HF deployment.
+                      VibeML SDK and CLI: audit, split, plan, fine-tune,
+                      quantize and publish models you own.
                     </p>
                   </div>
                 </div>
@@ -499,15 +512,17 @@
             <div class="col-lg-4 col-md-6 feature-grid">
               <div class="feature-body service2">
                 <div class="feature-img">
-                  <span class="fa fa-cube icon-fea" aria-hidden="true"></span>
+                  <span
+                    class="fa-solid fa-stethoscope icon-fea"
+                    aria-hidden="true"
+                  ></span>
                 </div>
                 <div class="feature-info mt-4">
-                  <h3 class="feature-titel mb-2">Vibe MI Studio</h3>
+                  <h3 class="feature-titel mb-2">Med Agent</h3>
                   <p class="feature-text">
-                    Web-native 2D/3D DICOM workstation with Cornerstone3D MPR,
-                    VTK.js 3D meshing, and TotalSegmentator for organ volumetry.
-                    Features clinical report generation using NVIDIA
-                    NV-Reason-CT (3D VLM) via Google Colab MCP connection.
+                    Medical AI backend, CLI, and MCP agent for 3D segmentation
+                    (TotalSegmentator &amp; MONAI), 3D VLM clinical reporting,
+                    and DICOM SEG/SR generation on JarvisLabs GPUs.
                   </p>
                 </div>
               </div>
@@ -537,47 +552,63 @@
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
               <a
-                href="https://github.com/vishnusureshperumbavoor/vspagent"
+                href="https://github.com/vishnusureshperumbavoor/code2video"
                 target="_blank"
               >
                 <div class="feature-body service4">
                   <div class="feature-img">
                     <span
-                      class="fa fa-robot icon-fea"
+                      class="fa-solid fa-clapperboard icon-fea"
                       aria-hidden="true"
                     ></span>
                   </div>
                   <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">VSP Agent</h3>
+                    <h3 class="feature-titel mb-2">code2video</h3>
                     <p class="feature-text">
-                      Hybrid agent harness &amp; cloud GPU execution runtime
-                      over MCP. Bridges local dev and coding agents to Google
-                      Colab GPUs (A100/T4) with zero local VRAM, persistent
-                      daemons, and automated sync.
+                      Declarative spec-to-video render engine: YAML scene
+                      specs compiled to headless Blender renders, encoded to
+                      MP4 with ffmpeg.
                     </p>
                   </div>
                 </div>
               </a>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
+              <div class="feature-body service5">
+                <div class="feature-img">
+                  <span
+                    class="fa-solid fa-dna icon-fea"
+                    aria-hidden="true"
+                  ></span>
+                </div>
+                <div class="feature-info mt-4">
+                  <h3 class="feature-titel mb-2">CellGemma Invert</h3>
+                  <p class="feature-text">
+                    Inverse search over CellGemma: rank compounds and
+                    knockdowns predicted to move a target gene, using a
+                    cost-measured two-phase screen validated on real A30 GPU
+                    runs.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 feature-grid">
               <a
-                href="https://github.com/vishnusureshperumbavoor/vibe-rapper"
+                href="https://github.com/vishnusureshperumbavoor/seg-dcm-viewer"
                 target="_blank"
               >
-                <div class="feature-body service5">
+                <div class="feature-body service6">
                   <div class="feature-img">
                     <span
-                      class="fa fa-microphone icon-fea"
+                      class="fa-solid fa-layer-group icon-fea"
                       aria-hidden="true"
                     ></span>
                   </div>
                   <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">Vibe Rapper</h3>
+                    <h3 class="feature-titel mb-2">Seg-DCM Viewer</h3>
                     <p class="feature-text">
-                      AI vocal stem separation (Demucs) &amp; zero-shot voice
-                      cloning studio (Seed-VC). Live recording and auto-mixing
-                      over instrumental beats, powered by vspagent Colab MCP GPU
-                      orchestration.
+                      3D DICOM segmentation viewer to visualize, manage, and
+                      export medical structures directly in your browser.
                     </p>
                   </div>
                 </div>
@@ -600,6 +631,15 @@
         <div class="row middle-grids">
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
+              <img
+                src="https://pbs.twimg.com/media/HaJBubGbgAA0Xjh?format=jpg&name=large"
+                class="img img-fluid mb-3"
+                style="
+                  border: 1px solid rgba(125, 249, 255, 0.25);
+                  border-radius: 10px;
+                "
+                alt="Exploring System One Models for Intelligent Decision-Making - Trenser article"
+              />
               <h4>
                 Exploring System One Models for Intelligent Decision-Making
                 (23/11/2026)
@@ -626,15 +666,6 @@
                   >here</a
                 >.
               </p>
-              <img
-                src="https://pbs.twimg.com/media/HaJBubGbgAA0Xjh?format=jpg&name=large"
-                class="img img-fluid mt-3"
-                style="
-                  border: 1px solid rgba(125, 249, 255, 0.25);
-                  border-radius: 10px;
-                "
-                alt="Exploring System One Models for Intelligent Decision-Making - Trenser article"
-              />
             </div>
           </div>
           <div class="col-lg-5 advantage-grid-info1">
@@ -1373,7 +1404,7 @@
                 onclick="openGalleryModal(this.querySelector('img').src)"
               >
                 <img
-                  src="https://i.pinimg.com/736x/36/66/60/36666039a838ed2a7d84e6cd6a5399f6.jpg"
+                  src="assets/images/vsp11.jpeg"
                   class="img-fluid"
                   alt="Gallery photo 6"
                 />
@@ -1385,7 +1416,7 @@
                 onclick="openGalleryModal(this.querySelector('img').src)"
               >
                 <img
-                  src="https://i.pinimg.com/736x/a9/c1/7b/a9c17baafb87be3cd972669bd9c133f0.jpg"
+                  src="assets/images/vsp17.jpeg"
                   class="img-fluid"
                   alt="Gallery photo 7"
                 />

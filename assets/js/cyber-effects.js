@@ -298,20 +298,7 @@
         scramble(bannerText, targetHtml, 1100);
       }, 400);
 
-      // Re-trigger on hover
-      bannerText.addEventListener('mouseenter', () => {
-        scramble(bannerText, targetHtml, 800);
-      });
     }
-
-    // Also enable on section headers
-    document.querySelectorAll('.row-features h3').forEach((header) => {
-      header.classList.add('cyber-scramble');
-      const text = header.innerHTML;
-      header.addEventListener('mouseenter', () => {
-        scramble(header, text, 600);
-      });
-    });
   }
 
   /* --------------------------------------------------------------------------
