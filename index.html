@@ -111,6 +111,199 @@
       .w3l-content-photo-5 .content-left ul li a {
         color: #7df9ff;
       }
+      /* Timeline tree (replaces plain list) */
+      .vsp-timeline {
+        position: relative;
+        margin-top: 26px;
+        padding-left: 134px;
+      }
+      .vsp-timeline::before {
+        content: "";
+        position: absolute;
+        left: 120px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(#17473a, #00d679);
+        box-shadow: 0 0 12px rgba(0, 214, 121, 0.45);
+      }
+      .vsp-timeline-item {
+        --tl-accent: #00d679;
+        position: relative;
+        margin-bottom: 18px;
+      }
+      .vsp-timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      .vsp-timeline-year {
+        position: absolute;
+        left: -134px;
+        top: 15px;
+        width: 104px;
+        text-align: right;
+        color: var(--tl-accent, #00d679);
+        font-weight: 800;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+      }
+      .vsp-timeline-node {
+        position: absolute;
+        left: -25px;
+        top: 16px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #0d1117;
+        border: 3px solid var(--tl-accent, #00d679);
+        box-shadow: 0 0 0 4px rgba(0, 214, 121, 0.08), 0 0 14px var(--tl-accent, #00d679);
+        z-index: 1;
+      }
+      .vsp-timeline-card {
+        position: relative;
+        background: rgba(13, 17, 23, 0.88);
+        border: 1px solid #1e2633;
+        border-left: 3px solid var(--tl-accent, #00d679);
+        border-radius: 14px;
+        padding: 15px 17px;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .vsp-timeline-card::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 26px;
+        width: 24px;
+        height: 2px;
+        background: var(--tl-accent, #00d679);
+        opacity: 0.55;
+      }
+      .vsp-timeline-card:hover {
+        transform: translateX(4px);
+        border-color: var(--tl-accent, #00d679);
+      }
+      .vsp-timeline-card h4 {
+        color: #ffffff;
+        font-size: 1.02rem;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      .vsp-timeline-card p {
+        color: #aebccb;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        margin: 0;
+      }
+      .vsp-timeline-card p b,
+      .vsp-timeline-card p a {
+        color: #ffffff;
+      }
+      .vsp-timeline-card p a {
+        color: var(--tl-accent, #00d679);
+      }
+      .vsp-timeline-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .vsp-timeline-tags span {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #aebccb;
+        border: 1px solid #26322c;
+        border-radius: 999px;
+        padding: 3px 9px;
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .vsp-timeline-anniv {
+        color: var(--tl-accent, #00d679) !important;
+        font-size: 0.82rem !important;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 4px !important;
+      }
+      /* Compact event entries woven into the timeline */
+      .vsp-timeline-item.is-event .vsp-timeline-card {
+        padding: 10px 14px;
+        background: rgba(10, 14, 18, 0.72);
+      }
+      .vsp-timeline-item.is-event .vsp-timeline-card h4 {
+        font-size: 0.92rem;
+        margin-bottom: 3px;
+      }
+      .vsp-timeline-item.is-event .vsp-timeline-card p {
+        font-size: 0.85rem;
+      }
+      /* Global/world events (e.g. corona, ChatGPT) get their own colour */
+      .vsp-timeline-item.is-global {
+        --tl-accent: #fb7185;
+      }
+      /* Anniversary cards (Trenser milestones) get their own colour */
+      .vsp-timeline-item.is-anniversary {
+        --tl-accent: #f59e0b;
+      }
+      /* Company project cards share one separate colour */
+      .vsp-timeline-item.is-company {
+        --tl-accent: #a78bfa;
+      }
+      /* Phase dividers on the timeline rail */
+      .vsp-timeline-phase {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 4px 0 16px;
+      }
+      .vsp-timeline-phase.is-phase2 {
+        margin-top: 28px;
+      }
+      .vsp-timeline-phase span {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #00d679;
+        border: 1px solid rgba(0, 214, 121, 0.45);
+        background: rgba(0, 214, 121, 0.08);
+        border-radius: 999px;
+        padding: 4px 12px;
+        white-space: nowrap;
+      }
+      .vsp-timeline-phase::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(0, 214, 121, 0.55), rgba(0, 214, 121, 0));
+      }
+      .vsp-timeline-item.is-latest .vsp-timeline-card {
+        border-color: rgba(0, 214, 121, 0.55);
+        box-shadow: 0 0 24px rgba(0, 214, 121, 0.12);
+      }
+      .vsp-timeline-item.is-latest .vsp-timeline-node {
+        animation: vspTimelinePulse 2.2s ease-in-out infinite;
+      }
+      @keyframes vspTimelinePulse {
+        0%, 100% { box-shadow: 0 0 0 4px rgba(0,214,121,.08), 0 0 14px #00d679; }
+        50% { box-shadow: 0 0 0 8px rgba(0,214,121,.16), 0 0 24px #00d679; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .vsp-timeline-item.is-latest .vsp-timeline-node { animation: none; }
+        .vsp-timeline-card:hover { transform: none; }
+      }
+      @media (max-width: 575px) {
+        .vsp-timeline { padding-left: 100px; }
+        .vsp-timeline::before { left: 86px; }
+        .vsp-timeline-year { left: -100px; width: 76px; font-size: 0.72rem; }
+        .vsp-timeline-node { left: -25px; }
+      }
+      /* Keep profile column pinned beside the long rail on desktop */
+      @media (min-width: 992px) {
+        .content-photo {
+          position: sticky;
+          top: 96px;
+          align-self: flex-start;
+        }
+      }
       .w3l-about-bottom {
         background: #000000;
       }
@@ -431,35 +624,140 @@
               </div>
             </div>
             <div id="about" class="col-lg-8 content-left mt-lg-0 mt-5">
-              <h3 style="text-align: center">Time Line</h3>
-              <ul class="mb-0">
-                <li>
-                  <b>2020 - 2023:</b> College period. Focused on
-                  <b>ReactJS, Node.js, Python, TypeScript, and FastAPI</b>.
-                  Developed BPH Detection ML models.
-                </li>
-                <li>
-                  <b>2023:</b> Started professional career specializing in the
-                  <b>Medical Imaging sector</b>.
-                </li>
-                <li>
-                  <b>2024:</b> Attained proficiency in medical imaging
-                  visualization tools like <b>OHIF and Cornerstone</b>.
-                </li>
-                <li>
-                  <b>2025:</b> Contributed to open source (<a
-                    href="https://github.com/cornerstonejs/cornerstone3D/pull/2151"
-                    target="_blank"
-                    >Cornerstone3D PR</a
-                  >). Delivered a 3D segmentation project using
-                  <b>dwv, VTK.js, and PolySeg WASM</b>.
-                </li>
-                <li>
-                  <b>2026:</b> Working on advanced radiology workflows. Created
-                  <b>VibeML Studio</b>, <b>Med Agent</b>, and
-                  <b>VSP Agents</b>.
-                </li>
-              </ul>
+              <h3 style="text-align: center">Tech Mastery</h3>
+              <div class="vsp-timeline" aria-label="Technology mastery timeline">
+                <div class="vsp-timeline-phase"><span>Phase 1.0</span></div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Late 2020</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>HTML / CSS / JavaScript</h4>
+                    <p>Static sites and front-end styling shipped repeatedly.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Mid 2021</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>React + Firebase &amp; Node + Express</h4>
+                    <p>A React + Firebase project and a Node + Express project, each built individually.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Mid 2022</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Git</h4>
+                    <p>Version control in the 2022 stock-market desktop project.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Mid 2022</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>MERN (Full Stack)</h4>
+                    <p>MongoDB, Express, React, and Node shipped together as one full-stack project.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Late 2022</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Computer Vision</h4>
+                    <p>Computer vision projects with OpenCV, YOLO (Ultralytics), and MediaPipe (Google).</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-phase is-phase2"><span>Phase 2.0</span></div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Early 2023</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>XGBoost</h4>
+                    <p>Used for crop prediction — crop price/yield prediction.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Mid 2023</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Fine-Tuning — Llama 2 7B &amp; Falcon 7B</h4>
+                    <p>Fine-tuning Llama 2 7B and Falcon 7B on Google Colab.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Early 2024</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>OHIF / Cornerstone3D</h4>
+                    <p>DICOM medical imaging viewers with OHIF and Cornerstone3D.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Late 2024</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Local LLMs / RAG</h4>
+                    <p>Ollama experiments, Llama 3 RAG, and Groq + LLaVA prototypes.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Early 2025</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>ONNX in Browser — YOLO + SAM 2.1</h4>
+                    <p>YOLO + SAM 2.1 segmentation running fully in the browser.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Early 2025</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>ONNX in Browser — U2NeT</h4>
+                    <p>ONNX in-browser segmentation with U2NeT.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Mid 2025</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>VTK.js / PolySeg WASM / DWV</h4>
+                    <p>3D segmentation with VTK.js, PolySeg WASM, and DWV.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-phase is-phase2"><span>Phase 3.0</span></div>
+                <div class="vsp-timeline-item is-event">
+                  <div class="vsp-timeline-year">Early 2026</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Specialized AI Agents</h4>
+                    <p>Fine-tuning, medical imaging, presentation, video editing, browser, duplex voice, and video &amp; image generation workflow agents.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Early 2026</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Segmentation + Calcium Scoring</h4>
+                    <p>Calcium scoring using segmentation.</p>
+                                      </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Mid 2026</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>Nodule &amp; Lesion Detection</h4>
+                    <p>Nodule and lesion detection with TotalSegmentator, MONAI, and MedGemma.</p>
+                  </div>
+                </div>
+                <div class="vsp-timeline-item is-event is-company">
+                  <div class="vsp-timeline-year">Late 2026</div>
+                  <div class="vsp-timeline-node"></div>
+                  <div class="vsp-timeline-card">
+                    <h4>PET CT SUV Workflow</h4>
+                    <p>PET-CT SUV workflow implementation.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -706,10 +1004,7 @@
                 "
                 alt="Exploring System One Models for Intelligent Decision-Making - Trenser article"
               />
-              <h4>
-                Exploring System One Models for Intelligent Decision-Making
-                (23/11/2026)
-              </h4>
+              <h4>Tech Talks 2.0 - System One Models (23/11/2026)</h4>
               <h5 class="mt-2">Event : TechBridge TechTalk at Trenser</h5>
               <p class="mb-3 mt-2">
                 Led a <b>TechBridge TechTalk</b> at Trenser on
@@ -783,7 +1078,7 @@
         <div class="row middle-grids">
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>Voice of Trenser 2026 (07/05/2026)</h4>
+              <h4>Voice of Trenser 2.0 (07/05/2026)</h4>
               <h5 class="mt-2">Event : Tech Talk</h5>
               <p class="mb-3 mt-2">
                 Got a chance to speak on the subjects which I was interested in.
@@ -845,7 +1140,7 @@
           </div>
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>Agentic AI Hackathon (24/04/2026)</h4>
+              <h4>Trenser Hackathon 2.0 (Agentic AI) (24/04/2026)</h4>
               <h5 class="mt-2">Result : Special Mention</h5>
               <p class="mb-3 mt-2">
                 This hackathon marked the birth of the
@@ -867,11 +1162,11 @@
         <div class="row middle-grids">
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>TrenZTalks: Exploring the Future of AI (20/02/2025)</h4>
+              <h4>Tech Talks 1.0 - ONNX (20/02/2025)</h4>
               <h5 class="mt-2">Event : Tech Talk Session</h5>
               <p class="mb-3 mt-2">
                 Honored to be featured on the Trenser website for my recent
-                TrenZTalks session, <b>"Exploring the Future of AI"</b>! 🎉
+                session, <b>"Tech Talks 1.0 - ONNX"</b>! 🎉
                 <br /><br />
                 During the session, I primarily focused on <b>ONNX</b> and its
                 massive potential for cross-device usability. I covered
@@ -912,7 +1207,7 @@
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
               <h4>
-                🚀 Trens hackathon 2025 (19/02/2025) - A Learning Experience
+                🚀 Trenser Hackathon 1.0 (Smart Glass) (19/02/2025) - A Learning Experience
               </h4>
               <h5 class="mt-2">Event : Hackathon</h5>
               <p class="mb-3 mt-2">
@@ -1091,7 +1386,7 @@
           </div>
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>Technova (12/04/2023)</h4>
+              <h4>Palakkad Idea Presentation (12/04/2023)</h4>
               <h5 class="mt-2">Event : Startup Idea Presentation</h5>
               <h5 class="mt-2">
                 Organized by : Kerala Startup Mission (KSUM) + IEDC + IIT
@@ -1130,7 +1425,7 @@
         <div class="row middle-grids">
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>Awega (13/02/2023)</h4>
+              <h4>MES Idea Presentation (13/02/2023)</h4>
               <h5 class="mt-2">Event : Startup Idea Presentation</h5>
               <h5 class="mt-2">Venue : MES AIMAT Marampilly</h5>
               <h5 class="mt-2">Result : Won 2nd prize</h5>
@@ -1188,7 +1483,7 @@
           </div>
           <div class="col-lg-7 advantage-grid-info">
             <div class="advantage_left">
-              <h4>SanTekFest Coimbatore(24/02/2023)</h4>
+              <h4>Coimbatore Symposium (24/02/2023)</h4>
               <h5 class="mt-2">Event : Symposium (Paper Presentation)</h5>
               <h5 class="mt-2">Venue : Sankara, College Coimbatore</h5>
               <h5 class="mt-2">Result : Out in the 1st round</h5>
