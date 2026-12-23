@@ -157,6 +157,51 @@
       .w3l-services-block-3 p.feature-text {
         color: #94a3b8;
       }
+      /* Project cards: GitHub button pinned to card bottom (card itself not clickable) */
+      .w3l-services-block-3 .feature-body {
+        display: flex;
+        flex-direction: column;
+      }
+      .w3l-services-block-3 .feature-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .w3l-services-block-3 .feature-info .feature-text {
+        flex: 1;
+      }
+      .vsp-project-gh {
+        align-self: center;
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #00d679;
+        border: 1px solid rgba(0, 214, 121, 0.4);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .vsp-project-gh:hover {
+        background: rgba(0, 214, 121, 0.12);
+        color: #00d679;
+        text-decoration: none;
+      }
+      .vsp-project-private {
+        align-self: center;
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #7d8b84;
+        border: 1px solid #26322c;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
       .w3l-gallery-7 {
         background-color: #000000;
       }
@@ -488,26 +533,28 @@
           </div>
           <div class="row features">
             <div class="col-lg-4 col-md-6 feature-grid">
-              <a
-                href="https://github.com/vishnusureshperumbavoor/vibeml"
-                target="_blank"
-              >
-                <div class="feature-body service3">
-                  <div class="feature-img">
-                    <span
-                      class="fa fa-microchip icon-fea"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">VibeML Studio</h3>
-                    <p class="feature-text">
-                      VibeML SDK and CLI: audit, split, plan, fine-tune,
-                      quantize and publish models you own.
-                    </p>
-                  </div>
+              <div class="feature-body service3">
+                <div class="feature-img">
+                  <span
+                    class="fa fa-microchip icon-fea"
+                    aria-hidden="true"
+                  ></span>
                 </div>
-              </a>
+                <div class="feature-info mt-4">
+                  <h3 class="feature-titel mb-2">VibeML Studio</h3>
+                  <p class="feature-text">
+                    VibeML SDK and CLI: audit, split, plan, fine-tune,
+                    quantize and publish models you own.
+                  </p>
+                  <a
+                    class="vsp-project-gh"
+                    href="https://github.com/vishnusureshperumbavoor/vibeml"
+                    target="_blank"
+                    title="View on GitHub"
+                    ><i class="fa-brands fa-github"></i> View on GitHub</a
+                  >
+                </div>
+              </div>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
               <div class="feature-body service2">
@@ -524,54 +571,63 @@
                     (TotalSegmentator &amp; MONAI), 3D VLM clinical reporting,
                     and DICOM SEG/SR generation on JarvisLabs GPUs.
                   </p>
+                  <span
+                    class="vsp-project-private"
+                    title="Private repository"
+                    ><i class="fa-solid fa-lock"></i> Private repo</span
+                  >
                 </div>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
-              <a
-                href="https://github.com/vishnusureshperumbavoor/sam2.1-hiera-onnx-application"
-                target="_blank"
-              >
-                <div class="feature-body service1">
-                  <div class="feature-img">
-                    <span
-                      class="fa fa-braille icon-fea"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">SAM 2.1 Hiera ONNX</h3>
-                    <p class="feature-text">
-                      Advanced image segmentation using Segment Anything Model
-                      2.1 with Hiera architecture, optimized for
-                      high-performance ONNX inference.
-                    </p>
-                  </div>
+              <div class="feature-body service1">
+                <div class="feature-img">
+                  <span
+                    class="fa fa-braille icon-fea"
+                    aria-hidden="true"
+                  ></span>
                 </div>
-              </a>
+                <div class="feature-info mt-4">
+                  <h3 class="feature-titel mb-2">SAM 2.1 Hiera ONNX</h3>
+                  <p class="feature-text">
+                    Advanced image segmentation using Segment Anything Model
+                    2.1 with Hiera architecture, optimized for
+                    high-performance ONNX inference.
+                  </p>
+                  <a
+                    class="vsp-project-gh"
+                    href="https://github.com/vishnusureshperumbavoor/sam2.1-hiera-onnx-application"
+                    target="_blank"
+                    title="View on GitHub"
+                    ><i class="fa-brands fa-github"></i> View on GitHub</a
+                  >
+                </div>
+              </div>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
-              <a
-                href="https://github.com/vishnusureshperumbavoor/code2video"
-                target="_blank"
-              >
-                <div class="feature-body service4">
-                  <div class="feature-img">
-                    <span
-                      class="fa-solid fa-clapperboard icon-fea"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">code2video</h3>
-                    <p class="feature-text">
-                      Declarative spec-to-video render engine: YAML scene
-                      specs compiled to headless Blender renders, encoded to
-                      MP4 with ffmpeg.
-                    </p>
-                  </div>
+              <div class="feature-body service4">
+                <div class="feature-img">
+                  <span
+                    class="fa-solid fa-clapperboard icon-fea"
+                    aria-hidden="true"
+                  ></span>
                 </div>
-              </a>
+                <div class="feature-info mt-4">
+                  <h3 class="feature-titel mb-2">code2video</h3>
+                  <p class="feature-text">
+                    Declarative spec-to-video render engine: YAML scene
+                    specs compiled to headless Blender renders, encoded to
+                    MP4 with ffmpeg.
+                  </p>
+                  <a
+                    class="vsp-project-gh"
+                    href="https://github.com/vishnusureshperumbavoor/code2video"
+                    target="_blank"
+                    title="View on GitHub"
+                    ><i class="fa-brands fa-github"></i> View on GitHub</a
+                  >
+                </div>
+              </div>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
               <div class="feature-body service5">
@@ -589,30 +645,40 @@
                     cost-measured two-phase screen validated on real A30 GPU
                     runs.
                   </p>
+                  <a
+                    class="vsp-project-gh"
+                    href="https://github.com/vishnusureshperumbavoor/cellgemma-invert"
+                    target="_blank"
+                    title="View on GitHub"
+                    ><i class="fa-brands fa-github"></i> View on GitHub</a
+                  >
                 </div>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 feature-grid">
-              <a
-                href="https://github.com/vishnusureshperumbavoor/seg-dcm-viewer"
-                target="_blank"
-              >
-                <div class="feature-body service6">
-                  <div class="feature-img">
-                    <span
-                      class="fa-solid fa-layer-group icon-fea"
-                      aria-hidden="true"
-                    ></span>
-                  </div>
-                  <div class="feature-info mt-4">
-                    <h3 class="feature-titel mb-2">Seg-DCM Viewer</h3>
-                    <p class="feature-text">
-                      3D DICOM segmentation viewer to visualize, manage, and
-                      export medical structures directly in your browser.
-                    </p>
-                  </div>
+              <div class="feature-body service6">
+                <div class="feature-img">
+                  <span
+                    class="fa-solid fa-headset icon-fea"
+                    aria-hidden="true"
+                  ></span>
                 </div>
-              </a>
+                <div class="feature-info mt-4">
+                  <h3 class="feature-titel mb-2">open-dessa</h3>
+                  <p class="feature-text">
+                    Open-source full-duplex speech-to-speech voice agent on
+                    Kyutai Moshi — simultaneous listening and speaking, live
+                    captions, deployed on JarvisLabs GPU.
+                  </p>
+                  <a
+                    class="vsp-project-gh"
+                    href="https://github.com/vishnusureshperumbavoor/open-dessa"
+                    target="_blank"
+                    title="View on GitHub"
+                    ><i class="fa-brands fa-github"></i> View on GitHub</a
+                  >
+                </div>
+              </div>
             </div>
           </div>
         </div>
